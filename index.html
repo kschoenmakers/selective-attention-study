@@ -790,6 +790,7 @@ body.smopen{overflow:hidden}
 .ovsel{position:relative;height:2.6rem;margin-top:4px}
 .ovsel select{position:absolute;top:0;transform:translateX(-50%);font:inherit;font-family:var(--f-body);font-size:.9rem;padding:6px 4px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--fg);text-align:center;text-align-last:center}
 .ovsel select.empty{color:var(--muted)}
+.ovsel select.nm{font-size:.74rem;color:var(--muted)}
 .app.preface>.right{visibility:hidden}
 @media (min-width:1181px){ .app.preface{grid-template-columns:210px minmax(0,1100px) minmax(0,1fr)!important} .app.preface.pickhidden{grid-template-columns:24px minmax(0,1160px) minmax(0,1fr)!important} }
 .intnote{display:block;font-size:.8rem;color:var(--burn);margin-top:4px}
@@ -1181,7 +1182,7 @@ body.participant #saView{max-width:none}
 .qmain .qhint{font-weight:400}
 
 /* data taken from the recruitment platform, not asked in the study */
-.smstep[data-k="sa:5"]{border:1px dashed var(--rule);background:transparent}
+.smstep[data-k="sa:6"]{border:1px dashed var(--rule);background:transparent}
 
 /* Qualtrics page mode: no study menu, a quiet saving note, the test panel at the bottom */
 html.qxmode #smenu{display:none!important}
@@ -1193,6 +1194,9 @@ html.qxmode .cform .xnote{display:none}
 /* own life: age question and the ages under each decade */
 .ovage .agerow{display:inline-flex;align-items:center;gap:8px;font-size:1rem}
 .ovage .agerow{flex-wrap:wrap}
+.xplot .nmlab{font-size:11px;fill:var(--muted);font-weight:600}
+.xplot .nmstrip{fill:var(--soft);stroke:var(--rule)}
+.xplot .nmslot{fill:none;stroke:var(--rule);stroke-dasharray:2 2}
 .ovage select{font:inherit;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink)}
 .ovage select.empty{color:var(--muted)}
 .ovsel select.unborn{opacity:.45;cursor:not-allowed}
@@ -1298,7 +1302,48 @@ html.qxmode .cform .xnote{display:none}
 #saView .list input:focus{outline:2px solid var(--burnsoft);border-color:var(--burn)}
 #saView .quote{font-size:1.15rem;font-weight:600;color:var(--burn);margin:0 0 4px}
 #saView .xqin{font-size:1.05rem}
-#saView .mhints{margin:6px 0 0;padding-left:20px;color:var(--muted, #6b6660)}
+#saView .nwsec{margin-top:26px}
+#saView .nwsec:first-of-type{margin-top:6px}
+#saView .nwhm{display:flex;flex-wrap:wrap;gap:14px}
+#saView .nwhm label{display:flex;align-items:center;gap:8px}
+#saView .nwhmin{font:inherit;font-size:16px;width:4.2em;padding:9px 10px;text-align:center;border:1px solid var(--rule, #d7dbd5);border-radius:6px;background:var(--panel, #fff);color:inherit}
+#saView .nwhm span{color:var(--muted, #6b6660)}
+#saView .nwhmerr{color:var(--burn, #c4461c);font-size:.9em;margin:8px 0 0}
+#saView .nwbip{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+#saView .nwpole{font-size:.95rem;line-height:1.45;text-align:center;padding-top:6px}
+#saView .nwpole span{display:block;color:var(--muted, #6b6660);font-size:.84rem;margin-top:3px}
+#saView .nwticks span{width:9em}
+#saView .nwticks .nwl::before{content:'← '}
+#saView .nwticks .nwr::after{content:' →'}
+#saView .nwhint{text-align:center;min-height:1.2em}
+#saView .nwfade{animation:nwfade .6s ease-out both}
+#saView .nsrclist{display:flex;flex-direction:column;max-width:640px}
+#saView .nsrccat{display:flex;align-items:flex-start;gap:12px;padding:9px 2px;cursor:pointer;line-height:1.4;border-bottom:1px solid var(--soft, #eceee9)}
+#saView .nsrccat input,#saView .nsrcsub input[type=checkbox]{accent-color:var(--burn, #c4461c);width:18px;height:18px;margin:1px 0 0;flex:none}
+#saView .nsrceg{color:var(--muted, #6b6660);font-size:.9em}
+#saView .nsrcsub{margin:2px 0 8px 9px;padding-left:20px;border-left:2px solid var(--rule, #d7dbd5)}
+#saView .nsrcsub label{display:flex;align-items:flex-start;gap:12px;padding:6px 2px;cursor:pointer;font-size:.95em}
+#saView .nsrcspec,#saView .nsrctext{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--rule, #d7dbd5);border-radius:6px;background:var(--panel, #fff);color:inherit}
+#saView .nsrcspec{display:block;width:min(100%,320px);margin:0 0 6px 30px}
+#saView .nsrcspec[hidden],#saView .nsrcsub[hidden],#saView .nsrctop[hidden]{display:none}
+#saView .nsrctop{margin-top:22px}
+#saView .nsrctoplab{display:block;font-weight:500;margin-bottom:8px}
+#saView .nsrctext{width:100%;max-width:520px;padding:10px 12px}
+#saView .nsrcsel{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--rule, #d7dbd5);border-radius:6px;background:var(--panel, #fff);color:inherit;width:100%;max-width:520px}
+#saView .nsrcsel.empty{color:var(--muted, #6b6660)}
+#saView .nsrcac{position:relative;max-width:520px}
+#saView .nsrclistbox{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;margin:0;padding:4px 0;list-style:none;background:var(--panel, #fff);border:1px solid var(--rule, #d7dbd5);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.08);max-height:240px;overflow:auto}
+#saView .nsrclistbox[hidden]{display:none}
+#saView .nsrclistbox li{padding:8px 12px;cursor:pointer}
+#saView .nsrclistbox li:hover,#saView .nsrclistbox li.on{background:var(--soft, #eceee9)}
+#saView @keyframes nwfade{from{opacity:0;transform:translateY(8px)}
+#saView to{opacity:1;transform:none}
+#saView } @media (prefers-reduced-motion:reduce){.nwfade{animation:none}
+#saView } @media (max-width:640px){.nwbip{grid-template-columns:minmax(0,1fr);gap:6px}
+#saView .nwticks span{font-size:.72rem;width:7em}
+#saView .nwticks .nwl::before{content:'↑ '}
+#saView .nwticks .nwr::after{content:' ↓'}
+#saView } .mhints{margin:6px 0 0;padding-left:20px;color:var(--muted, #6b6660)}
 #saView .mhints li{margin:2px 0}
 #saView .xqsub{font-weight:400;color:var(--muted, #6b6660)}
 #saView .xqsub b{font-weight:600}
@@ -2336,7 +2381,7 @@ const S = { i: WITH[0].idx, mode: 'explore', x0: X_DEFAULT[0], x1: X_DEFAULT[1],
 if (saved.i !== undefined && IND[saved.i] && IND[saved.i].has && IND[saved.i].shown) S.i = saved.i;
 S.x0 = xStart(IND[S.i]);
 if (saved.mode === 'quiz') S.mode = 'quiz';
-const BUILD = '202612161658';
+const BUILD = '202612171808';
 const STACKED = 'stacked' === 'stacked';   // the stacked page is built from this same file   // notes start fresh with each published version
 const NOTES_KEY = 'trendsExplorer.notes.' + BUILD;
 let NOTES = {};
@@ -4301,7 +4346,7 @@ const CONSENT = (() => {
   const TALK = 'If you have questions, concerns, or complaints, or think the research has hurt you, talk to the research team through the research manager, Koen Schoenmakers at kschoenmakers@g.harvard.edu. You may also contact the faculty member supervising this work, Prof. Steven Pinker, at pinker@wjh.harvard.edu. For questions, concerns, suggestions, or complaints that have not been or cannot be addressed by the researchers, please contact the Committee on the Use of Human Subjects in Research at Harvard University by phone at 617-496-2847 or by email at cuhs@harvard.edu.';
   const CLICK = 'Clicking “I consent” below documents that the information in the consent document was accurately explained to, and apparently understood by, the subject, and that consent was freely given by the subject.';
   const FORMS = {
-    sa: {title: 'Research Study', min: 18, pay: '$3.00',
+    sa: {title: 'Research Study', min: 24, pay: '$4.00',
       acts: ['Evaluate the current state and direction of the U.S.', 'Describe specific U.S. issues that come to mind, and match them to issues on a list', 'Rate how the U.S. is doing on a range of issues, and how often you hear about them', 'Rate how important it is for a country to get a range of issues right', 'Answer questions about your political views'],
       link: `We will link your responses to ${DEMO}.`},
     mis: {title: 'Research Study', min: 19, pay: '$3.17',
@@ -5317,7 +5362,7 @@ function ovModule(o){
   const px = o.prefix || '', q = sel => o.root().querySelector(sel);
   /* o.self: the same questions about the participant's own life. No change question; only the decades they were alive for are graded (the 2020s at least) */
   const SF = !!o.self, ch = () => SF ? O.age >= 18 && O.age <= 110 && O.bm >= 1 && O.bm <= 12 : O.change !== undefined;
-  O.nm = O.nm || {};   /* own life: decades marked "No memory of this time" */
+  O.nm = O.nm || {};   /* own life: decades marked "No memory" */
   /* own life: their birth year, from their age and birth month (in their birth month itself it could be either of two years; take the earlier, so no decade they lived in is shut) */
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const byr = () => { if (!SF || !ch()) return null; const t = new Date(), Y = t.getFullYear(), m = t.getMonth() + 1; return O.bm < m ? Y - O.age : Y - O.age - 1; };
@@ -5358,27 +5403,31 @@ function ovModule(o){
     </div>
     <div class="ovsec" id="${px}ovS4" ${O.now === undefined ? 'hidden' : ''}>
       <div class="qtext">${SF ? `<p>Now think about how your own life was going in each decade since the 1960s.</p>
-        <p class="qmain">If you had to give your own life a grade for each decade, like on a school report card, what grade would it get? <span class="qhint">Under each decade you can see how old you were then. Grade the decades you remember, or click and drag the dots on the graph. Leave the others blank, or choose “No memory of this time”.</span></p>` : `<p>Now think about how the U.S. was doing in each decade since the 1960s.</p>
+        <p class="qmain">If you had to give your own life a grade for each decade, like on a school report card, what grade would it get? <span class="qhint">Pick a grade for each decade you remember, or click and drag the dots on the graph. Select “No memory” if you don’t have any active memories from a decade.</span></p>` : `<p>Now think about how the U.S. was doing in each decade since the 1960s.</p>
         <p class="qmain">If you had to give the country a grade for each decade, like on a school report card, what grade would it get? <span class="qhint">Pick a grade for each decade, or click and drag the dots on the graph.</span></p>`}${PV ? '<p class="unitline">The faint dots are the grades you gave at the start.</p>' : ''}</div>
       <div class="ovgr"><div class="xplot" id="${px}ovPlot"></div>
-        <div class="ovsel">${DECADES.map((d, i) => `<select id="${px}og_${d}" aria-label="Grade for the ${decLabel(d)}" ${unborn(d) ? 'disabled class="unborn"' : ''} style="left:${(100 * GX(i) / GW).toFixed(2)}%;width:${(100 * GSTEP / GW - 2.6).toFixed(2)}%">${unborn(d) ? '<option value="">Not born yet</option>' : `<option value="">Grade</option>${GRADES.map((g, k) => `<option value="${k}">${g}</option>`).join('')}${SF && d !== 2020 ? '<option value="x">No memory of this time</option>' : ''}`}</select>`).join('')}</div></div>
+        <div class="ovsel">${DECADES.map((d, i) => `<select id="${px}og_${d}" aria-label="Grade for the ${decLabel(d)}" ${unborn(d) ? 'disabled class="unborn"' : ''} style="left:${(100 * GX(i) / GW).toFixed(2)}%;width:${(100 * GSTEP / GW - 2.6).toFixed(2)}%">${unborn(d) ? '<option value="">Not born yet</option>' : `<option value="">Grade</option>${GRADES.map((g, k) => `<option value="${k}">${g}</option>`).join('')}${SF && d !== 2020 ? '<option value="x">No memory</option>' : ''}`}</select>`).join('')}</div></div>
     </div>
     <div class="actions"><button class="btn" id="${px}xNext" type="button" disabled>${o.lastLabel || 'Continue'}</button></div>`, true);
   const open = n => { const el = q('#' + px + 'ovS' + n); el.hidden = false; };
   const upd = () => {
-    DECADES.forEach(d => { const el = q('#' + px + 'og_' + d); el.value = O.g[d] === undefined ? (O.nm[d] ? 'x' : '') : String(O.g[d]); el.classList.toggle('empty', O.g[d] === undefined); });
+    DECADES.forEach(d => { const el = q('#' + px + 'og_' + d); el.value = O.g[d] === undefined ? (O.nm[d] ? 'x' : '') : String(O.g[d]); el.classList.toggle('empty', O.g[d] === undefined && !O.nm[d]); el.classList.toggle('nm', !!O.nm[d]); });
     const nw = q('#' + px + 'ogNow'); nw.value = O.now === undefined ? '' : String(O.now); nw.classList.toggle('empty', O.now === undefined);
     q('#' + px + 'xNext').disabled = !(O.level !== undefined && ch() && O.now !== undefined && all());
   };
   q('#' + px + 'ogNow').onchange = e => { if (e.target.value === '') delete O.now; else { O.now = +e.target.value; open(4); } o.stamp((o.tag || 'overall') + '_grade_today'); o.save(); upd(); };
   let dots = () => {};
   const set = (d, v) => { O.g[d] = v; delete O.nm[d]; O.ok = false; o.stamp((o.self ? 'own_life_' : '') + 'grade_' + d); o.save(); upd(); dots(); };
-  const W = GW, H = SF ? 490 : 470, L = GL, Rm = GR, T = 14, B = SF ? 54 : 34, n = DECADES.length;
-  const Xp = GX, Yp = gi => T + gi * (H - T - B) / (GRADES.length - 1);
+  /* own life: a "No memory" row below F, so the option is visible on the graph itself (its dots are not joined by the line; not for the 2020s) */
+  const NMG = SF ? 64 : 0, W = GW, H = (SF ? 490 : 470) + NMG, L = GL, Rm = GR, T = 14, B = (SF ? 54 : 34) + NMG, n = DECADES.length;
+  const Xp = GX, Yp = gi => T + gi * (H - T - B) / (GRADES.length - 1), NMY = H - B + NMG * 0.66, NMOK = d => SF && d !== 2020 && !unborn(d);
   let sv = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your grades for each decade">`;
   GRADES.forEach((g, i) => { const plain = !/[+−]/.test(g), dbl = /\+\+|−−/.test(g);
     sv += `<line x1="${L}" x2="${W - Rm}" y1="${Yp(i)}" y2="${Yp(i)}" stroke="var(--grid)" ${plain ? '' : 'stroke-dasharray="2 4"'} ${dbl ? 'opacity=".55"' : ''}/>${dbl ? '' : `<text x="${L - 8}" y="${Yp(i) + 4}" text-anchor="end" ${plain ? 'font-weight="600"' : ''}>${g}</text>`}`; });
-  DECADES.forEach((d, i) => { if (unborn(d)) sv += `<rect x="${Xp(i) - GSTEP / 2}" y="${T - 6}" width="${GSTEP}" height="${H - B - T + 12}" class="unbornband"/>`; });
+  /* the No memory row sits apart from the graph: its own strip below it, with a slot per decade that can have one */
+  if (SF){ sv += `<rect x="4" y="${NMY - 17}" width="${W - Rm - 4}" height="34" rx="7" class="nmstrip"/><text x="${L - 8}" y="${NMY - 2}" text-anchor="end" class="nmlab">No</text><text x="${L - 8}" y="${NMY + 10}" text-anchor="end" class="nmlab">memory</text>`;
+    DECADES.forEach((d, i) => { if (NMOK(d)) sv += `<circle cx="${Xp(i)}" cy="${NMY}" r="6.5" class="nmslot"/>`; }); }
+  DECADES.forEach((d, i) => { if (unborn(d)) sv += `<rect x="${Xp(i) - GSTEP / 2}" y="${T - 6}" width="${GSTEP}" height="${Yp(GRADES.length - 1) + 6 - (T - 6)}" class="unbornband"/>`; });
   DECADES.forEach((d, i) => sv += `<line x1="${Xp(i)}" x2="${Xp(i)}" y1="${T}" y2="${H - B}" stroke="var(--grid)" stroke-dasharray="2 4"/><text x="${Xp(i)}" y="${H - (SF ? 30 : 10)}" text-anchor="middle">${decShort(d)}</text>${SF ? `<text x="${Xp(i)}" y="${H - 12}" text-anchor="middle" class="agelab">${ages(d)}</text>` : ''}`);
   sv += '<g class="ovDyn"></g></svg>';
   q('#' + px + 'ovPlot').innerHTML = sv;
@@ -5390,14 +5439,19 @@ function ovModule(o){
   dots = () => { const pts = DECADES.map((d, i) => [i, O.g[d]]).filter(p => p[1] !== undefined); let h = wasSVG;
     if (pts.length > 1) h += `<polyline fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7" points="${pts.map(([i, v]) => Xp(i) + ',' + Yp(v)).join(' ')}"/>`;
     pts.forEach(([i, v]) => h += `<circle cx="${Xp(i)}" cy="${Yp(v)}" r="7.5" fill="${gradeColor(v)}" stroke="var(--panel)" stroke-width="2"/>`);
+    if (SF) DECADES.forEach((d, i) => { if (O.nm[d]) h += `<circle cx="${Xp(i)}" cy="${NMY}" r="6.5" fill="var(--panel)" stroke="var(--muted)" stroke-width="2"/>`; });
     svgEl.querySelector('.ovDyn').innerHTML = h; };
   dots();
   const at = e => { const r = svgEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
     let bi = 0; DECADES.forEach((_, i) => { if (Math.abs(Xp(i) - x) < Math.abs(Xp(bi) - x)) bi = i; });
-    return [bi, Math.max(0, Math.min(GRADES.length - 1, Math.round((y - T) / ((H - T - B) / (GRADES.length - 1)))))]; };
+    const step = (H - T - B) / (GRADES.length - 1);
+    if (SF && y > Yp(GRADES.length - 1) + step * 0.55) return [bi, NMOK(DECADES[bi]) ? 'nm' : GRADES.length - 1];
+    return [bi, Math.max(0, Math.min(GRADES.length - 1, Math.round((y - T) / step)))]; };
+  const noMem = d => { if (O.nm[d]) return; delete O.g[d]; O.nm[d] = true; O.ok = false; o.stamp('own_life_grade_' + d); o.save(); upd(); dots(); };
+  const put = (d, v) => v === 'nm' ? noMem(d) : set(d, v);
   let drag = null;
-  svgEl.onpointerdown = e => { const [i, v] = at(e); if (unborn(DECADES[i])) return; drag = i; svgEl.setPointerCapture(e.pointerId); set(DECADES[i], v); };
-  svgEl.onpointermove = e => { if (drag === null) return; const [, v] = at(e); if (O.g[DECADES[drag]] !== v) set(DECADES[drag], v); };
+  svgEl.onpointerdown = e => { const [i, v] = at(e); if (unborn(DECADES[i])) return; drag = i; svgEl.setPointerCapture(e.pointerId); put(DECADES[i], v); };
+  svgEl.onpointermove = e => { if (drag === null) return; const [, v] = at(e); if (v === 'nm' ? !O.nm[DECADES[drag]] : O.g[DECADES[drag]] !== v) put(DECADES[drag], v); };
   svgEl.onpointerup = svgEl.onpointercancel = () => { drag = null; };
   DECADES.forEach(d => q('#' + px + 'og_' + d).onchange = e => { delete O.nm[d]; if (e.target.value === 'x'){ delete O.g[d]; O.nm[d] = true; } else if (e.target.value === '') delete O.g[d]; else O.g[d] = +e.target.value; O.ok = false; o.stamp((o.self ? 'own_life_' : '') + 'grade_' + d); o.save(); upd(); dots(); });
   upd();
@@ -7321,7 +7375,7 @@ const NAVDEF = {
         parts: {full: {intro: 'Start (welcome screen)', overall: 'Overall evaluation of the U.S.', person: 'Participant questions', issues: 'Issues (guessing and issue screens)', done: 'Recorded answers'}}},
   sa: {label: 'Selective attention study', subs: {w1: 'What comes to mind', w2: 'Rating a wider set of issues'},
        parts: {w1: {ov: 'Overall evaluation', said: 'What came to mind', raw: 'Ratings in their own words', cls: 'Classification', views: 'Views on the selected issues'},
-               w2: {w2intro: 'Start of the wider set', mx_lvl: 'How well the U.S. is doing', mx_trd: 'How the U.S. has changed', mx_exp: 'How much you hear about it', mx_ang: 'How angry it makes you', mx_sad: 'How sad it makes you', mx_aff: 'How much you experience it directly', mx_imp: 'Issue priority (with the issues they named mixed in)', pol: 'Political views', tself: 'Message before their own life', self: 'Their own life', done: 'Recorded answers'}}},
+               w2: {w2intro: 'Start of the wider set', mx_lvl: 'How well the U.S. is doing', mx_trd: 'How the U.S. has changed', mx_exp: 'How much you hear about it', mx_ang: 'How angry it makes you', mx_sad: 'How sad it makes you', mx_aff: 'How much you experience it directly', mx_imp: 'Issue priority (with the issues they named mixed in)', nsrc: 'Their news sources', news: 'Their news', pol: 'Political views', tself: 'Message before their own life', self: 'Their own life', done: 'Recorded answers'}}},
   exp: {label: 'Experiment', subs: {w2: 'Experiment', pri: 'Issue priority study (additional)'},
         parts: {w1: {start: 'Start of the preparation study', person: 'Political views', ov: 'Overall ratings about the U.S.'},
                 pri: {start: 'Start', prate: 'Rating every issue', top5: 'Top issues'},
@@ -7426,11 +7480,16 @@ const POLV = (at1, at2, at3) => [
   VG('Ideology'),
   V('Authoritarianism', 'Mean of 3 statements, 1–7, two reversed', at3), V('Technocracy', 'Mean of 3 statements, 1–7', at3), V('Pluralism', 'Mean of 2 statements, 1–7', at3), V('Need for chaos', 'Mean of 3 statements, 1–7', at3)];
 /* the selective attention study asks the political items itself, at the end */
+const SA_NEWS_V = [VG('Sources'), V('Kinds of sources', 'Which kinds of sources they get news from at least once a week (select all that apply); each kind opens a list of outlets to tick, some asking which one', 'part:w2/nsrc'),
+  V('Most important source', 'Their single most important source of news, in their own words', 'part:w2/nsrc'), VG('Volume'), V('Time on news', 'On a typical day, how much time they spend on news, from any source, typed in hours and minutes (stored as minutes per day)', 'part:w2/news'),
+  VG('Style'), V('Latest events versus bigger picture', 'Slider, 0 = mostly the latest events, 100 = mostly the bigger picture', 'part:w2/news'),
+  V('Active versus passive', 'Slider, 0 = mostly reaches them without looking (passive), 100 = mostly news they go looking for (active)', 'part:w2/news'),
+  V('Algorithmic versus traditional', 'Slider, 0 = mostly sources that show everyone the same stories (traditional), 100 = mostly feeds that pick stories for them (algorithmic)', 'part:w2/news')];
 const SA_POL_V = POLV('part:pol', 'part:pol', 'part:pol').filter(v => !['Party affiliation', 'Party ID', 'Vote 2024'].includes(v[0]));
 /* their own life, asked after the grids: mirrors the U.S. questions, so the two can be compared within each person */
 const SA_SELF_V = [V('Own life now', 'How well or badly their own life is going right now, 1–9 (the same scale as for the U.S.)', 'part:w2/self'),
   V('Own life grade today', 'A letter grade for their own life today, A+ to F', 'part:w2/self'),
-  V('Own life by decade', 'A letter grade for each decade since the 1960s, labelled with the ages they were then; the 2020s are required, and earlier decades can be left blank or marked “No memory of this time”', 'part:w2/self')];
+  V('Own life by decade', 'A letter grade for each decade since the 1960s, labelled with the ages they were then; the 2020s are required, and earlier decades can be left blank or marked “No memory” (in the dropdown or on the graph)', 'part:w2/self')];
 SA_SELF_V.unshift(V('Age', 'Their age in years, asked on the first own-life screen', 'part:w2/self'), V('Birth month', 'The month of their birthday, asked with the age. Together they give the birth year, which labels each decade with the ages they were and closes the decades before they were born', 'part:w2/self'));
 /* not asked in the study: taken from the participant's CloudResearch Connect profile */
 const SA_PLATFORM_V = [V('Party ID (Connect)', 'Party affiliation, from their CloudResearch Connect profile'), V('Vote 2024 (Connect)', 'Turnout and presidential vote in 2024, from their CloudResearch Connect profile')];
@@ -7493,7 +7552,7 @@ const STUDIES = {
         P('ov', ['sa', 'w1', 'ov'], []),
         P('mind', ['sa', 'w1', 'said'], [], {msg: 'sa_mind', desc: 'Name up to 6 things that come to mind about how the U.S. is doing, in their own words, then match each to the issue on the list that fits best, plus up to 3 more; 5 of the matched issues are drawn for the grids', vars: SA_MIND_V})]],
       ['grp', 'Comparison with other issues', 'How the issues that came to mind compare to a wider set', [P('wide', ['sa', 'w2', 'mx_lvl'], ['saW2'], {msg: 'sa_w2intro'})]],
-      ['grp', 'About them', 'Where they stand politically, then their own life, asked at the end', [P('pol', ['sa', 'w2', 'pol'], [], {vars: SA_POL_V}), P('pol', ['sa', 'w2', 'self'], [], {name: 'Their own life', desc: 'Their age and birth month, then their own life: now, a grade today, and grades by decade (only decades they were alive in)', vars: SA_SELF_V}), P('pol', ['sa', 'w2', 'pol'], [], {name: 'Additional data pooled from recruitment platform', desc: 'Party ID and 2024 vote, taken from CloudResearch Connect rather than asked', vars: SA_PLATFORM_V})]]]},
+      ['grp', 'About them', 'Their news consumption, where they stand politically, then their own life, asked at the end', [P('pol', ['sa', 'w2', 'news'], [], {name: 'News consumption', desc: 'Where they get news, how much, and what kind: latest events versus bigger picture, active versus passive, algorithmic versus traditional', vars: SA_NEWS_V}), P('pol', ['sa', 'w2', 'pol'], [], {vars: SA_POL_V}), P('pol', ['sa', 'w2', 'self'], [], {name: 'Their own life', desc: 'Their age and birth month, then their own life: now, a grade today, and grades by decade (only decades they were alive in)', vars: SA_SELF_V}), P('pol', ['sa', 'w2', 'pol'], [], {name: 'Additional data from recruitment platform', desc: '', vars: []})]]]},
   exp: {full: {go: ['exp', 'w2', 'start'], set: ['cond', 'inds', 'quizdisp', 'spc']}, label: 'Experiment', cols: true, sub: 'Testing whether correcting misperceptions, or shifting attention to the issues people see as the highest priority, changes how they judge the U.S. overall.',
     layout: [['grp', 'Selective attention manipulation', 'Which issues the participant focuses on throughout the study', [
         P('mind', ['exp', 'w2', 'elicit'], ['cond'], {msg: 'x_intro', name: 'Choosing the issues', desc: 'The control arms list five things in their own words and match each to the issue list; the selective attention arms rate 50 issues on how essential they are and pick the most essential',
@@ -7570,7 +7629,13 @@ const WQ_GRID = () => { const {LEVEL, OV_CHANGE, OV_CHANGE_X, EXPOSURE, L6, PRI_
   'Exposure': [['In the past few weeks and months, how often have you seen or heard the following issues discussed in the news, on social media or in everyday conversation about current events?'], SA_EXPOSE],
   'Issue priority': [[PRI_Q], L6]}; };
 const SA_EXPOSE = ['Never', 'Rarely', 'Occasionally', 'Frequently', 'This is one of the most discussed issues'];   /* the selective attention study's exposure scale */
-const WQ_SA = () => ({'Exposure': [[`In the past few weeks and months, how often have you seen or heard ${ISS} discussed in the news, on social media or in everyday conversation about current events?`], SA_EXPOSE]});
+const NEWSWQ = () => { const N = window.__NEWSQ; if (!N) return {}; const ins = `<i>${N.INSTR}</i>`, st = (b, k) => `${k === 'a' ? '← ' : '→ '}<b>${b[k][0]}</b> <span>(${b[k][1]})</span>`;
+  const o = {'Time on news': [[N.TIME_Q], []]};
+  if (N.SRC){ o['Kinds of sources'] = [[N.SRC_Q], [], [], N.SRC.map(([l, ex, subs]) => l + (subs.length ? `: ${subs.join(', ')}` : ''))];
+    o['Most important source'] = [[N.TOP_Q], []]; }
+  ['Latest events versus bigger picture', 'Active versus passive', 'Algorithmic versus traditional'].forEach((n, i) => { const b = N.BIP[i]; o[n] = [[ins, st(b, 'a'), st(b, 'b')], []]; });
+  return o; };
+const WQ_SA = () => ({...NEWSWQ(), 'Exposure': [[`In the past few weeks and months, how often have you seen or heard ${ISS} discussed in the news, on social media or in everyday conversation about current events?`], SA_EXPOSE]});
 /* the misperception study: the wording shown with one real example, unemployment */
 const WQ_MIS = () => { const {LEVEL, OV_LEVEL, OV_LEVEL_X, L6, PRI_Q1, PERS_Q, PERS_X, SRC_Q, SRC, CONF, EXPOSURE, FEEL, FEEL_ROWS} = window.__WQC, U = '<b>unemployment</b>'; return {
   'Guesses': [['Example, unemployment: “Think about all people in the U.S. who are able to work and want a job. In 2025, what percentage of them did not have a job?”', 'Then: “You said 4% for 2025. How do you think the same number looked in these other years? You can still change 2025 too.” (1960, 1982, 2000, 2010)'], ['A percentage per year, typed or set on the graph']],
@@ -7708,7 +7773,7 @@ const condCol = c => 5 + 2 * (c + 1);
 /* the short line under each box's name in the diagrams (the longer description stays elsewhere) */
 const OVD = 'Rate the U.S. overall: now, change, and grades by decade', POLD = 'Political spectrum, party, voting, and ideology';
 const SD = {'sa:0': OVD, 'sa:1': 'Name up to 6 things that come to mind, then match them to the list', 'sa:2': 'Scoring issues on various features: up to 5 of the issues that came to mind and 10 random ones',
-  'sa:3': 'Political spectrum, 2026 vote, and ideology', 'sa:4': 'Their age and birth month, then their own life: now, a grade today, and grades by decade (only decades they were alive in)', 'sa:5': 'Party ID and 2024 vote, from CloudResearch Connect',
+  'sa:3': 'Where they get news, how much, and what kind', 'sa:4': 'Political spectrum, vote, and ideology', 'sa:5': 'Rating their own life today, a grade today, a grade by decade', 'sa:6': '',
   'mis:0': OVD, 'mis:1': '~3 random issues each: guess statistics, now and in past decades', 'mis:2': 'Confidence, predictions, exposure, feelings, priority, own life', 'mis:3': POLD,
   'exp:0': '', 'exp:1': 'For each issue: level, change, and how it is in their own life',
   'exp:3': 'Review each guess; only correction arms see the real statistics', 'exp:4': OVD,
@@ -7766,7 +7831,7 @@ const CR_FEE = 0;      /* assuming CloudResearch's fee-free first 30 days for ac
 const CR_FEE_STD = 0.25;   /* their usual academic fee, if a study falls outside that window */
 /* suggested N with the cheapest and most generous options, and typical time with its range (careful participants take ~1.45× typical) */
 const COST = {
-  sa: {n: 1000, nlo: 500, nhi: 1500, min: 18, lo: 14, hi: 27, note: 'Includes the political items, asked at the end (no separate preparation study)'},
+  sa: {n: 1000, nlo: 500, nhi: 1500, min: 24, lo: 15, hi: 32, note: 'Includes the political items, asked at the end (no separate preparation study)'},
   /* every issue with a guessing question, ~3 per person: N follows from the guesses wanted per indicator (70; range 50–100) */
   mis: {get n(){ return misN(70); }, get nlo(){ return misN(50); }, get nhi(){ return misN(100); }, min: 19, lo: 14, hi: 27,
     get note(){ return `All ${NI().guess} indicators with ~3 per person: 70 guesses per indicator (50–100). Includes the political items, asked at the end`; }},
@@ -8234,7 +8299,7 @@ function payload(status){
   if (study === 'sa' && window.__SA && __SA.flat){
     /* named exactly like the participant data sheet, so the Qualtrics export lines up with it */
     const SECMAP = {consent: ['consent'], overall: ['ov'], listing: ['tmind', 'said'], own_words: ['raw'], matching: ['cls'],
-      grid_level: ['mx_lvl'], grid_change: ['mx_trd'], grid_exposure: ['mx_exp'], grid_anger: ['mx_ang'], grid_sadness: ['mx_sad'], grid_contact: ['mx_aff'], grid_priority: ['mx_imp'], own_life: ['tself', 'self'], political: ['pol']};
+      grid_level: ['mx_lvl'], grid_change: ['mx_trd'], grid_exposure: ['mx_exp'], grid_anger: ['mx_ang'], grid_sadness: ['mx_sad'], grid_contact: ['mx_aff'], grid_priority: ['mx_imp'], own_life: ['tself', 'self'], news: ['nsrc', 'news'], political: ['pol']};
     flat = {participant_id: B.pid, study_version: meta.build, save_type: status, last_section: meta.section || '', save_number: meta.save_number};
     Object.assign(flat, __SA.flat());
     Object.entries(SECMAP).forEach(([k, scr]) => { flat['sec_' + k] = scr.reduce((a, s) => a + (meta['sec_' + s] || 0), 0); });
@@ -8442,12 +8507,12 @@ function secOf(scr){
   if (scr === 'cls' || scr === 'narrow') return 'matching';
   if (scr === 'w1done' || scr === 'w2intro' || (scr && scr.startsWith('mx_'))) return 'grids';
   if (scr === 'self' || scr === 'tself') return 'own_life';
-  if (scr === 'pol') return 'political';
+  if (scr === 'nsrc' || scr === 'news' || scr === 'pol') return 'political';
   if (scr === 'done') return 'finish';
   return null;
 }
 /* the first screen of a section: its Go back would lead into an earlier section, so it is hidden there */
-const secFirst = sec => ({listing: ['tmind', 'said'], own_words: ['raw'], matching: ['cls'], grids: ['w2intro'], own_life: ['tself'], political: ['pol']})[sec] || [];
+const secFirst = sec => ({listing: ['tmind', 'said'], own_words: ['raw'], matching: ['cls'], grids: ['w2intro'], own_life: ['tself'], political: ['nsrc']})[sec] || [];
 /* open a section: carry on where they were after a refresh, otherwise start the section (or pass it on when there is nothing to ask) */
 function qxEnter(sec, leave){
   QX.sec = sec; QX.leave = leave;
@@ -8466,7 +8531,7 @@ function qxEnter(sec, leave){
   if (sec === 'matching') return go('cls', 0);
   if (sec === 'grids'){ S.w2.order = null; return go('w2intro', 0); }
   if (sec === 'own_life') return go('tself', 0);
-  if (sec === 'political') return go('pol', 0);
+  if (sec === 'political') return go('nsrc', 0);
 }
 
 /* ---------- wave 1 derived lists ---------- */
@@ -8769,10 +8834,136 @@ function matrix(c, m){
     if (DEV.req && miss.length){ miss.forEach(id => c.querySelector(`[data-r="${id}"]`).classList.add('miss'));
       $('need').textContent = `Please answer every row (${miss.length} left).`; c.querySelector('.miss').scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
     if (p < pages - 1){ window.__mxDir = 1; S.k = p + 1; save(); render(); return window.scrollTo({top: 0, behavior: 'smooth'}); }   /* same question: the rows slide in, the page does not jump */
-    step < MXO().length - 1 ? go('mx_' + MXO()[step + 1], 0) : go('pol', 0);
+    step < MXO().length - 1 ? go('mx_' + MXO()[step + 1], 0) : go('nsrc', 0);
   };
 }
 
+
+/* news sources: kinds of source first; picking one opens its outlets; some outlets ask which one */
+const SP = (label, ph) => ({label, ph}), SOTHER = SP('Other (please specify)', 'Which one?');
+const NEWS_SRC = [
+  ['Cable news channels', 'Fox News, CNN, MS NOW', ['Fox News', 'CNN', 'MS NOW (formerly MSNBC)', 'Newsmax', 'NewsNation', SOTHER]],
+  ['Network or public TV news', 'ABC, CBS, or NBC evening news, PBS NewsHour', ['ABC News', 'CBS News', 'NBC News', 'PBS NewsHour', SOTHER]],
+  ['Local TV news or a local newspaper', '', [SP('Local TV news', 'Which station?'), SP('Local newspaper or its website', 'Which paper?')]],
+  ['National newspapers or their websites', 'The New York Times, The Wall Street Journal, The Washington Post', ['The New York Times', 'The Wall Street Journal', 'The Washington Post', 'USA Today', 'New York Post', SOTHER]],
+  ['Wire services or news apps', 'AP, Reuters, Apple News, Google News', ['AP', 'Reuters', 'Apple News', 'Google News', 'Yahoo News', SOTHER]],
+  ['Public radio', 'NPR', ['NPR', SOTHER]],
+  ['Explanatory or analysis outlets', 'Vox, The Atlantic, The Economist, Substack newsletters', ['Vox', 'The Atlantic', 'The Economist', 'The Free Press', 'The Dispatch', SP('Substack newsletters', 'Which newsletters?'), SOTHER]],
+  ['Background reading on the news', 'books, Wikipedia, Our World in Data', [SP('Books', 'Which books, or what topics?'), 'Wikipedia', 'Our World in Data', SP('Government statistics', 'Which sources?'), SP('Research articles', 'Which journals or topics?'), SOTHER]],
+  ['Partisan news or opinion websites', 'Breitbart, The Daily Wire, HuffPost, Mother Jones', ['Breitbart', 'The Daily Wire', 'The Federalist', 'HuffPost', 'Mother Jones', SOTHER]],
+  ['News or politics podcasts', 'The Daily, Pod Save America, The Ben Shapiro Show', ['The Daily', 'The MeidasTouch Podcast', 'Pod Save America', 'The Ben Shapiro Show', 'Candace', 'The Tucker Carlson Show', SOTHER]],
+  ['Political streamers or YouTubers', 'Hasan Piker, Tim Pool, Nick Fuentes, Destiny', ['Hasan Piker', 'Destiny', 'The Young Turks', 'Nick Fuentes', 'Tim Pool', 'Steven Crowder', SOTHER]],
+  ['Social media creators who explain news in short videos', 'on TikTok, Instagram Reels, or YouTube Shorts', [SP('TikTok', 'Which creators?'), SP('Instagram Reels', 'Which creators?'), SP('YouTube Shorts', 'Which creators?'), SOTHER]],
+  ['Talk or comedy shows that cover news', 'The Joe Rogan Experience, Last Week Tonight, The Daily Show', ['The Joe Rogan Experience', 'This Past Weekend w/ Theo Von', 'Gutfeld!', 'Last Week Tonight', 'The Daily Show', SOTHER]],
+  ['News from outside the US', 'the BBC, or a news outlet from another country', ['BBC', 'The Guardian', 'Al Jazeera', SP('A news outlet from another country', 'Which outlet, and which country?')]],
+  ['AI chatbots', 'ChatGPT, Gemini', ['ChatGPT', 'Gemini', 'Claude', 'Grok', SOTHER]],
+  ['Something else', '', []],
+  ['None of these', '', []]];
+const SRC_ELSE = NEWS_SRC.length - 2, SRC_NONE = NEWS_SRC.length - 1, srcLab = o => typeof o === 'string' ? o : o.label;
+/* answers in words, for the data: the kinds chosen, and each outlet (with what they typed where asked) */
+const srcData = () => { const R = S.nsrc || {cats: [], opts: {}, txt: {}};
+  const cats = (R.cats || []).map(i => NEWS_SRC[i][0] + (i === SRC_ELSE && (R.txt.else || '').trim() ? ': ' + R.txt.else.trim() : ''));
+  const outlets = []; (R.cats || []).forEach(i => (R.opts[i] || []).forEach(j => { const o = NEWS_SRC[i][2][j], t = (R.txt[i + '_' + j] || '').trim(); outlets.push((o === SOTHER ? `Other (${NEWS_SRC[i][0]})` : srcLab(o)) + (t ? ': ' + t : '')); }));
+  return {cats, outlets, top: (R.top || '').trim()}; };
+function nsrc(c){
+  const R = S.nsrc = S.nsrc || {cats: [], opts: {}, txt: {}};
+  const on = i => R.cats.includes(i), picked = (i, j) => (R.opts[i] || []).includes(j);
+  const eg = x => x ? ` <span class="nsrceg">(${/^on /.test(x) ? '' : 'for example '}${x})</span>` : '';
+  c.innerHTML = `${head('Your news', true)}
+    <fieldset class="xscale"><legend>Which of these kinds of sources do you get news from at least once a week? <span class="xqsub">Select all that apply.</span></legend>
+      <div class="nsrclist">${NEWS_SRC.map(([lab, ex, subs], i) => `<div class="nsrcrow">
+        <label class="nsrccat"><input type="checkbox" data-c="${i}" ${on(i) ? 'checked' : ''}><span>${lab}${eg(ex)}</span></label>
+        ${subs.length ? `<div class="nsrcsub" data-sub="${i}" ${on(i) ? '' : 'hidden'}>${subs.map((o, j) => `<label><input type="checkbox" data-c="${i}" data-o="${j}" ${picked(i, j) ? 'checked' : ''}><span>${srcLab(o)}</span></label>${typeof o === 'string' ? '' : `<input type="text" class="nsrcspec" data-t="${i}_${j}" placeholder="${o.ph}" aria-label="${lab}: ${o.label}" value="${esc(R.txt[i + '_' + j] || '')}" ${picked(i, j) ? '' : 'hidden'}>`}`).join('')}</div>` : ''}
+        ${i === SRC_ELSE ? `<input type="text" class="nsrcspec" data-t="else" placeholder="What is it?" aria-label="Something else" value="${esc(R.txt.else || '')}" ${on(i) ? '' : 'hidden'}>` : ''}</div>`).join('')}</div></fieldset>
+    <div class="nsrctop" ${R.cats.length && !on(SRC_NONE) ? '' : 'hidden'}><label for="nsrcTop" class="nsrctoplab">Of those you’ve selected, which is your single most important source of news?</label>
+      <select id="sa_nsrcTop" class="nsrcsel"></select></div>
+    ${next(R.cats.length > 0, 'Continue')}`;
+  const fade = el => { if (el && el.hidden){ el.hidden = false; el.classList.add('nwfade'); } };
+  const sync = () => { const top = c.querySelector('.nsrctop'), show = R.cats.length && !on(SRC_NONE);
+    if (show) fade(top); else top.hidden = true; $('next').disabled = !R.cats.length; save(); };
+  c.querySelectorAll('input[type=checkbox][data-c]').forEach(b => b.onchange = () => {
+    const i = +b.dataset.c;
+    if (b.dataset.o === undefined){
+      if (b.checked){ if (i === SRC_NONE) R.cats = []; else R.cats = R.cats.filter(x => x !== SRC_NONE); R.cats.push(i); }
+      else R.cats = R.cats.filter(x => x !== i);
+      c.querySelectorAll('input[type=checkbox][data-c]:not([data-o])').forEach(k => k.checked = on(+k.dataset.c));
+      NEWS_SRC.forEach((_, k) => { const sub = c.querySelector(`[data-sub="${k}"]`); if (sub){ if (on(k)) fade(sub); else sub.hidden = true; } });
+      const el = c.querySelector('[data-t="else"]'); if (on(SRC_ELSE)) fade(el); else el.hidden = true;
+      stamp('news_sources');
+    } else {
+      const j = +b.dataset.o, l = R.opts[i] = (R.opts[i] || []).filter(x => x !== j); if (b.checked) l.push(j);
+      const t = c.querySelector(`[data-t="${i}_${j}"]`); if (t){ if (b.checked){ fade(t); t.focus(); } else t.hidden = true; }
+      stamp('news_outlets');
+    }
+    fillTop(); sync(); });
+  c.querySelectorAll('input[data-t]').forEach(t => t.oninput = () => { R.txt[t.dataset.t] = t.value; save(); }); c.querySelectorAll('input[data-t]').forEach(t => t.onchange = () => fillTop());
+  /* suggestions for the most important source: what they selected (outlets, or the kind when no outlet was ticked), filtered as they type */
+  const picks = () => { const o = [];
+    R.cats.forEach(i => { if (i === SRC_NONE) return; const js = (R.opts[i] || []).filter(j => j < NEWS_SRC[i][2].length);
+      if (i === SRC_ELSE){ const t = (R.txt.else || '').trim(); o.push(t || NEWS_SRC[i][0]); return; }
+      if (!js.length){ o.push(NEWS_SRC[i][0]); return; }
+      js.forEach(j => { const x = NEWS_SRC[i][2][j], t = (R.txt[i + '_' + j] || '').trim(); o.push(t ? (x === SOTHER ? t : `${srcLab(x)} (${t})`) : (x === SOTHER ? `Other ${NEWS_SRC[i][0].toLowerCase()}` : srcLab(x))); }); });
+    return [...new Set(o)]; };
+  /* a dropdown of only what they selected; it is rebuilt whenever their selection changes, and a pick that is no longer selected is cleared */
+  const fillTop = () => { const el = $('nsrcTop'), o = picks(); if (R.top && !o.includes(R.top)) R.top = '';
+    el.innerHTML = `<option value="">Choose one</option>` + o.map(x => `<option ${x === R.top ? 'selected' : ''}>${esc(x)}</option>`).join('');
+    el.classList.toggle('empty', !R.top); };
+  $('nsrcTop').onchange = e => { R.top = e.target.value; e.target.classList.toggle('empty', !R.top); stamp('news_top'); save(); };
+  fillTop();
+  $('back').onclick = () => go('mx_' + MXO()[MXO().length - 1], mxPages(MXO()[MXO().length - 1]) - 1);
+  $('next').onclick = () => go('news', 0);
+}
+
+/* ======================= news consumption (one screen, shown before the political questions, part of the same Qualtrics page) ======================= */
+const NEWS_BIP = [
+  {k: 'depth', a: ['Most of the news I follow is about the latest events.', 'breaking news, today’s headlines, what people are talking about'],
+               b: ['Most of the news I follow is about the bigger picture.', 'background, analysis, long-term trends, why things happen']},
+  {k: 'active', a: ['Most of my news reaches me without my looking for it.', 'posts in my feed, a TV on in the background, headlines I happen to see'],
+                b: ['Most of my news is news I go looking for.', 'searching for a topic, going to a news site, following up on a story']},
+  {k: 'algo', a: ['Most of my news comes from sources that show everyone the same stories.', 'TV, radio, newspapers, a news site’s front page'],
+              b: ['Most of my news comes from feeds that pick stories for me based on what I click, watch or like.', 'social media, YouTube, personalized news apps']}];
+const NEWS_TIME_Q = 'On a typical day, about how much time do you spend on news?', NEWS_TIME_HELP = 'Count all sources: TV, radio, newspapers, news websites and apps, podcasts, and social media.';
+const NEWS_INSTR = 'Move the slider toward the statement that describes you better.', NEWS_INSTR2 = 'You can place it anywhere on the line. The closer it is to a statement, the better that statement describes you.';
+window.__NEWSQ = {SRC_Q: 'Which of these kinds of sources do you get news from at least once a week? Select all that apply.', TOP_Q: 'Of those you’ve selected, which is your single most important source of news? (Shown once they pick a source; a dropdown listing only the sources they selected.)', SRC: NEWS_SRC.map(([l, ex, subs]) => [l, ex, subs.map(srcLab)]), TIME_Q: `${NEWS_TIME_Q} ${NEWS_TIME_HELP} (Answered in hours and minutes.)`, INSTR: `${NEWS_INSTR} ${NEWS_INSTR2}`, BIP: NEWS_BIP.map(b => ({a: b.a, b: b.b}))};
+function news(c){
+  const N = S.news = S.news || {};
+  /* each part appears once the one before it is answered; going back shows everything answered so far */
+  const shown = 1 + (N.time !== undefined ? 1 : 0) + NEWS_BIP.filter((b, i) => i < NEWS_BIP.length - 1 && N[b.k] !== undefined && NEWS_BIP.slice(0, i).every(x => N[x.k] !== undefined)).length;
+  const ready = () => N.time !== undefined && NEWS_BIP.every(b => N[b.k] !== undefined);
+  c.innerHTML = `${head('Your news', true)}
+    <fieldset class="xscale nwsec"><legend>${NEWS_TIME_Q} <span class="xqsub">${NEWS_TIME_HELP}</span></legend>
+      <div class="nwhm"><label><input type="text" inputmode="numeric" maxlength="2" id="sa_nwH" class="nwhmin" aria-label="Hours" value="${N.time === undefined ? '' : Math.floor(N.time / 60)}"><span>hours</span></label>
+        <label><input type="text" inputmode="numeric" maxlength="2" id="sa_nwM" class="nwhmin" aria-label="Minutes" value="${N.time === undefined ? '' : N.time % 60}"><span>minutes</span></label></div>
+      <p class="nwhmerr" id="sa_nwErr" hidden></p></fieldset>
+    ${NEWS_BIP.map((b, i) => `<fieldset class="xscale nwsec nwbipq" id="sa_nw_${b.k}" ${i + 2 > shown ? 'hidden' : ''}>
+      <legend>${NEWS_INSTR} <span class="xqsub">${NEWS_INSTR2}</span></legend>
+      <div class="nwbip"><div class="nwpole">${b.a[0]}<span>(${b.a[1]})</span></div>
+        <div class="nwmid"><div class="psl"><input type="range" min="0" max="100" step="1" name="nw_${b.k}" class="${N[b.k] === undefined ? 'unset' : ''}" value="${N[b.k] ?? 50}" aria-label="From ${b.a[0]} to ${b.b[0]}">
+          <div class="pslticks nwticks">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => `<span class="${t % 4 ? 'minor' : 'maj'}${t === 0 ? ' nwl' : t === 8 ? ' nwr' : ''}" style="left:${t / 8 * 100}%"><i></i>${t === 0 || t === 8 ? 'Describes me much more' : t === 4 ? 'Both equally' : ''}</span>`).join('')}</div></div>
+          <p class="slhint nwhint">${N[b.k] === undefined ? 'Tap or drag anywhere along the line.' : ''}</p></div>
+        <div class="nwpole">${b.b[0]}<span>(${b.b[1]})</span></div></div></fieldset>`).join('')}
+    ${next(ready(), 'Continue')}`;
+  const upd = () => { $('next').disabled = !ready(); save(); };
+  const reveal = id => { const el = $(id); if (el && el.hidden){ el.hidden = false; el.classList.add('nwfade'); setTimeout(() => el.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 80); } };
+  /* time on news in hours and minutes, stored as minutes per day; a blank box counts as 0 once the other is filled */
+  const hmRead = () => { const h = $('nwH').value.trim(), m = $('nwM').value.trim(), err = $('nwErr');
+    const bad = (h && !/^\d+$/.test(h)) || (m && !/^\d+$/.test(m)) ? 'Please use whole numbers.' : +h > 24 || (+h === 24 && +m > 0) ? 'A day has 24 hours at most.' : +m > 59 ? 'Minutes go up to 59.' : '';
+    err.textContent = bad; err.hidden = !bad;
+    if (bad || (!h && !m)) delete N.time; else N.time = (+h || 0) * 60 + (+m || 0);
+    upd(); };
+  let hmT = null; const hmDone = () => { if (N.time !== undefined){ stamp('news_time'); reveal('nw_' + NEWS_BIP[0].k); } };
+  ['nwH', 'nwM'].forEach(id => { const el = $(id);
+    el.oninput = () => { hmRead(); clearTimeout(hmT); hmT = setTimeout(hmDone, 1200); };   /* the next question follows a moment after they stop typing, or when they leave the box */
+    el.onchange = () => { clearTimeout(hmT); hmRead(); hmDone(); }; });
+  NEWS_BIP.forEach((b, i) => { const r = c.querySelector(`input[name=nw_${b.k}]`), h = r.closest('.nwmid').querySelector('.nwhint');
+    const take = () => { N[b.k] = +r.value; r.classList.remove('unset'); h.textContent = ''; upd(); };
+    const done = () => { if (N[b.k] === undefined) return; stamp('news_' + b.k); if (NEWS_BIP[i + 1]) reveal('nw_' + NEWS_BIP[i + 1].k); };
+    r.addEventListener('pointerdown', () => requestAnimationFrame(take)); r.addEventListener('input', take);
+    r.addEventListener('pointerup', () => requestAnimationFrame(() => { take(); done(); })); r.addEventListener('change', () => { take(); done(); });
+    r.addEventListener('keyup', e => { if (/Arrow|Home|End|Page/.test(e.key)){ take(); done(); } }); });
+  $('back').onclick = () => go('nsrc', 0);
+  $('next').onclick = () => go('pol', 0);
+}
 
 /* ======================= political views (at the end; no separate preparation study) ======================= */
 const PL = () => window.__POL;   /* the same political module as the other studies (study code) */
@@ -8783,7 +8974,7 @@ function pol(c){
   const PO = {platform: true};   /* party ID and the 2024 vote come from CloudResearch Connect */
   c.innerHTML = `${head(step === 'vote' ? 'Voting in 2026' : PL().TITLES[step], true)}${PL().html(step, P, PO)}${next(PL().ready(step, P, PO), 'Continue')}`;
   PL().bind(c, step, P, re => { save(); if (re) return pol(c); $('next').disabled = !PL().ready(step, P, PO); }, stamp);
-  $('back').onclick = () => S.k > 0 ? go('pol', S.k - 1) : go('mx_' + MXO()[MXO().length - 1], mxPages(MXO()[MXO().length - 1]) - 1);
+  $('back').onclick = () => S.k > 0 ? go('pol', S.k - 1) : go('news', 0);
   $('next').onclick = () => last ? go('tself', 0) : go('pol', S.k + 1);
 }
 
@@ -8816,6 +9007,9 @@ function record(){
         anger: (S.w2.ang || {})[id] !== undefined ? S.w2.ang[id] + 1 : null,
         sadness: (S.w2.sad || {})[id] !== undefined ? S.w2.sad[id] + 1 : null,
         contact: (S.w2.aff || {})[id] !== undefined ? S.w2.aff[id] + 1 : null}]))},
+    news_sources: S.nsrc ? srcData() : null,
+    news: S.news ? {minutes_per_day: S.news.time ?? null, latest_events_vs_bigger_picture: S.news.depth ?? null, reaches_me_vs_look_for: S.news.active ?? null, same_for_everyone_vs_picked_for_me: S.news.algo ?? null,
+      note: 'sliders 0 to 100: 0 = the first statement describes them much more, 50 = both equally, 100 = the second statement describes them much more'} : null,
     political_views: PL().record(S.pol),
     answered_at: S.times
   };
@@ -8865,7 +9059,7 @@ function render(){
   const c = $('card'), s = S.scr;
   if (s.startsWith('mx_')){ matrix(c, s.slice(3)); alignGrid(c, s.slice(3)); requestAnimationFrame(() => alignGrid(c, s.slice(3))); qxBack(); return; }
   c.style.width = ''; c.style.maxWidth = '';
-  ({narrow, ov, self, tself, tmind, said: elicit, raw, cls, tviews, views, w1done, w2intro, pol, done})[s](c);
+  ({narrow, ov, self, tself, tmind, said: elicit, raw, cls, tviews, views, w1done, w2intro, nsrc, news, pol, done})[s](c);
   qxBack();
 }
 function qxBack(){ const b = $('back'); if (QX.sec && b && S.k === 0 && secFirst(QX.sec).includes(S.scr)) b.hidden = true; }
@@ -8876,10 +9070,10 @@ function skip(){
     raw: () => S.k < R.length - 1 ? go('raw', S.k + 1) : clsAt(0, 1),
     cls: () => S.k < R.length - 1 ? go('cls', S.k + 1) : narrowing() ? go('narrow') : go('w1done', 0),
     narrow: () => { if (!Array.isArray(S.keep) || S.keep.length !== CAP) S.keep = listNamed().slice(0, CAP); save(); go('w1done'); },
-    views: () => S.k < N.length - 1 ? go('views', S.k + 1) : go('w1done'), w1done: () => { S.w2.order = null; go('w2intro'); }, w2intro: () => { order(); go('mx_' + MXO()[0], 0); }, pol: () => S.k < PSTEPS.length - 1 ? go('pol', S.k + 1) : go('tself', 0)};
+    views: () => S.k < N.length - 1 ? go('views', S.k + 1) : go('w1done'), w1done: () => { S.w2.order = null; go('w2intro'); }, w2intro: () => { order(); go('mx_' + MXO()[0], 0); }, nsrc: () => go('news', 0), news: () => go('pol', 0), pol: () => S.k < PSTEPS.length - 1 ? go('pol', S.k + 1) : go('tself', 0)};
   if (nx[s]) return nx[s]();
   if (s.startsWith('mx_')){ const m = s.slice(3), pages = mxPages(m), step = MXO().indexOf(m);
-    if (S.k < pages - 1) return go(s, S.k + 1); return step < MXO().length - 1 ? go('mx_' + MXO()[step + 1], 0) : go('pol', 0); }
+    if (S.k < pages - 1) return go(s, S.k + 1); return step < MXO().length - 1 ? go('mx_' + MXO()[step + 1], 0) : go('nsrc', 0); }
 }
 $('dN').value = DEV.n; $('dPer').value = String(DEV.per); $('dShuf').checked = DEV.shuf; $('dReq').checked = DEV.req;
 $('dN').onchange = e => { DEV.n = e.target.value; S.w2.order = null; save(); if (S.scr.startsWith('mx_')) go('mx_' + MXO()[0], 0); };
@@ -8913,6 +9107,8 @@ function flat(){
   F.n_issues_matched = listNamed().length;
   F.issues_rated = rated().map(id => BY[id].name).join(', '); F.issues_not_drawn = listNamed().filter(id => !rated().includes(id)).map(id => BY[id].name).join(', ');
   F.n_topup_issues = (S.w2.topup || []).length;
+  const NS = srcData(); F.news_sources = NS.cats.join('; '); F.news_outlets = NS.outlets.join('; '); F.news_top = NS.top;
+  const NW = S.news || {}; F.news_time = NW.time ?? ''; F.news_depth = NW.depth ?? ''; F.news_active = NW.active ?? ''; F.news_algo = NW.algo ?? '';
   F.grid_order = MXO().map(k => ({lvl: 'level', trd: 'change', exp: 'exposure', ang: 'anger', sad: 'sadness', aff: 'contact', imp: 'priority'})[k] || k).join(', ');
   rated().map(id => ({id})).forEach((n, k) => { const p = 'mi' + (k + 1) + '_', r = firstR(n.id), c = r ? S.cls[rkey(r)] || {} : {}, w = r ? S.raw[rkey(r)] || {} : {};
     F['mentioned_issue_' + (k + 1)] = n.other ? n.other : BY[n.id].name;
